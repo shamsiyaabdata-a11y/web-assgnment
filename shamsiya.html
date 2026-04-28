@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+    scroll-behavior:smooth;
+}
+header{
+    background:crimson;
+    padding:15px;
+    position:fixed;
+    width:100%;
+    top:0;
+}
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+}
+nav ul li{
+    margin:0 15px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+}
+nav ul li a:hover{
+    color:yellow;
+}
+.hero{
+    height:100vh;
+    background:gray;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.hero span{
+    color:yellow;
+}
+
+.hero button{
+    margin-top:20px;
+    padding:10px 20px;
+    background:crimson;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+.about{ background:#9aa3c1; }
+.service{ background:#e0c29d; }
+#skill{ background:#ddd; }
+#contact{ background:#098b9c; color:white; }
+.progress-bar{
+    width:100%;
+    height:10px;
+    background:#ccc;
+    margin:10px 0;
+}
+.progress{
+    height:10px;
+    background:crimson;
+}
+footer{
+    background:#568d8d;
+    padding:10px;
+}
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:crimson;
+    color:white;
+    border:none;
+    padding:12px 15px;
+    font-size:18px;
+    border-radius:50%;
+    cursor:pointer;
+    display:none;
+}
+#topBtn:hover{
+    background:yellow;
+    color:black;
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#service">Service</a></li>
+<li><a href="#skill">Skill</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<section id="home" class="hero">
+<h1>Hello, I am SHEMSIYA ABDETA</h1>
+<p>I am a <span id="typing"></span></p>
+<button onclick="scrollToContact()">Contact Me</button>
+</section>
+<section id="about" class="about">
+<h2>About Me</h2>
+<p>I am a grade 11 web design student learning HTML, CSS and JavaScript.</p>
+</section>
+<section id="service" class="service">
+<h2>My Services</h2>
+<p>I design simple websites.</p>
+</section>
+<section id="skill">
+<h2>My Skills</h2>
+<p>Arabic - 100%</p>
+<div class="progress-bar">
+<div class="progress" style="width:100%"></div>
+</div>
+<p>Study - 80%</p>
+<div class="progress-bar">
+<div class="progress" style="width:80%"></div>
+</div>
+</section>
+<section id="contact">
+<h2>Contact Me</h2>
+<p>📍 Addis Ababa, Ethiopia</p>
+<p>📱 0991325556</p>
+</section>
+<footer>
+&copy; 2026 Shemsiya Abdeta
+</footer>
+<button id="topBtn" onclick="goTop()">↑</button>
+<script>
+const text = ["Web Designer","Student","Singer"];
+let i = 0, j = 0;
+let currentText = "";
+let isDeleting = false;
+
+function type(){
+    if(i < text.length){
+        if(!isDeleting){
+            currentText = text[i].substring(0,j++);
+        } else {
+            currentText = text[i].substring(0,j--);
+        }
+
+        document.getElementById("typing").textContent = currentText;
+
+        if(j == text[i].length) isDeleting = true;
+        if(j == 0){
+            isDeleting = false;
+            i++;
+        }
+    } else {
+        i = 0;
+    }
+    setTimeout(type,100);
+}
+type();
+function scrollToContact(){
+    document.getElementById("contact").scrollIntoView();
+}
+window.onscroll = function(){
+    if(document.documentElement.scrollTop > 200){
+        document.getElementById("topBtn").style.display = "block";
+    } else {
+        document.getElementById("topBtn").style.display = "none";
+    }
+};
+function goTop(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+}
+</script>
+</body>
+</html>
